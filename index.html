@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>씨젠 도서관 — 나의 직장 유형 테스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FFF5EF;
+  --card: #FFFFFF;
+  --ink: #2A1E1A;
+  --muted: #A8948C;
+  --border: #F2E4DC;
+  --coral:  #FF7B6B;
+  --gold:   #F5A623;
+  --sky:    #3FAFD4;
+  --violet: #9060D0;
+  --cta:    #FF5C5C;
+  --cta-h:  #E04040;
+  --r: 20px;
+  --font-head: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --sans: 'Nanum Gothic', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+html { font-size: 16px; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+#app { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.25rem 1rem 2rem; }
+
+/* ── INTRO ── */
+.intro {
+  width: 100%; max-width: 480px;
+  background: var(--card);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(255,120,100,.12), 0 2px 8px rgba(0,0,0,.06);
+}
+.intro-hero {
+  background: linear-gradient(160deg, #FFF0EB 0%, #FFE8F8 60%, #E8F0FF 100%);
+  padding: 2rem 1.75rem 1.25rem;
+  text-align: center;
+}
+.intro-label {
+  display: inline-block;
+  background: #FFEEE0;
+  color: var(--coral);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.3em 0.8em;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+}
+.intro-chars {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.intro-chars svg { width: 64px; height: 64px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.1)); }
+
+.intro-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 0.625rem;
+}
+.intro-title em { font-style: normal; color: var(--coral); }
+
+.intro-body { padding: 1.25rem 1.75rem 1.75rem; }
+
+.intro-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.7;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.intro-badge {
+  background: linear-gradient(135deg, #FFF3E0, #FFF8F0);
+  border: 1.5px solid #FFD9A8;
+  border-radius: 14px;
+  padding: 0.875rem 1.125rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.intro-badge-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.intro-badge-text {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #C07010;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.btn-start {
+  width: 100%;
+  background: var(--cta);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 1rem;
+  font-family: var(--font-head);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background .16s, transform .12s, box-shadow .16s;
+  box-shadow: 0 4px 16px rgba(255,92,92,.35);
+}
+.btn-start:hover { background: var(--cta-h); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,92,92,.4); }
+.btn-start:active { transform: translateY(0); }
+.btn-start:focus-visible { outline: 3px solid var(--cta); outline-offset: 3px; }
+
+/* ── QUIZ ── */
+.quiz-wrap { width: 100%; max-width: 480px; }
+.quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 0 0.25rem;
+}
+.quiz-dots { display: flex; gap: 5px; }
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: background .25s, transform .25s;
+}
+.dot.done { background: var(--coral); }
+.dot.active { background: var(--cta); transform: scale(1.3); }
+.quiz-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.q-card {
+  background: var(--card);
+  border-radius: var(--r);
+  padding: 2rem 1.75rem 1.75rem;
+  box-shadow: 0 4px 24px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.04);
+  margin-bottom: 0.75rem;
+}
+.q-emoji {
+  font-size: 2.5rem;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+.q-num {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--coral);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.q-text {
+  font-family: var(--font-head);
+  font-size: clamp(1.0625rem, 3vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--ink);
+  margin-bottom: 1.375rem;
+  text-wrap: balance;
+}
+
+.answers { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
+
+.ans-btn {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  font-family: 'Nanum Gothic', var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+  text-align: left;
+  transition: border-color .15s, background .15s, transform .12s, box-shadow .15s;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.ans-btn:hover {
+  border-color: var(--coral);
+  background: #FFF8F6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255,123,107,.15);
+}
+.ans-btn:active { transform: translateY(0); box-shadow: none; }
+.ans-btn:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+.ans-btn.selected { border-color: var(--cta); background: #FFF0EE; }
+.ans-ltr {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  background: var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 900;
+  color: var(--muted);
+  letter-spacing: 0;
+  margin-top: 0.05rem;
+}
+.ans-btn:hover .ans-ltr { background: #FFE0DA; color: var(--coral); }
+.ans-btn.selected .ans-ltr { background: var(--coral); color: #fff; }
+
+/* slide transition */
+.q-card.out { animation: qOut .2s ease-in forwards; }
+.q-card.in  { animation: qIn  .25s ease-out forwards; }
+@keyframes qOut { to { opacity: 0; transform: translateX(-20px) scale(.98); } }
+@keyframes qIn  { from { opacity: 0; transform: translateX(18px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* ── RESULT ── */
+.result-wrap {
+  width: 100%; max-width: 480px;
+  animation: fadeUp .45s ease-out forwards;
+}
+@keyframes fadeUp { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform: none; } }
+
+.result-top {
+  border-radius: var(--r) var(--r) 0 0;
+  padding: 2rem 1.75rem 1.75rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.result-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 20%, rgba(255,255,255,.3) 0%, transparent 60%);
+  pointer-events: none;
+}
+.result-char { width: 110px; height: 110px; margin: 0 auto 1rem; filter: drop-shadow(0 6px 16px rgba(0,0,0,.15)); }
+.result-tag {
+  display: inline-block;
+  background: rgba(255,255,255,.25);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 20px;
+  padding: 0.3em 0.9em;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.result-name {
+  font-family: var(--font-head);
+  font-size: clamp(1.375rem, 4vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.3;
+  margin-bottom: 0.375rem;
+}
+.result-sub { font-size: 0.9rem; font-weight: 600; opacity: .75; margin-bottom: 1rem; }
+.result-desc { font-size: 0.875rem; line-height: 1.75; opacity: .85; max-width: 360px; margin: 0 auto; }
+
+.result-bottom {
+  background: var(--card);
+  border-radius: 0 0 var(--r) var(--r);
+  padding: 1.625rem 1.75rem 2rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,.08);
+}
+.books-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.875rem;
+}
+.books-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 1.25rem; }
+.book-card {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 1rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .35s, transform .35s;
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+}
+.book-card.show { opacity: 1; transform: none; }
+.book-cover {
+  flex-shrink: 0;
+  width: 68px;
+  height: 96px;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 2px 3px 10px rgba(0,0,0,.15);
+  background: var(--border);
+}
+.book-info { flex: 1; min-width: 0; }
+.book-cat {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.2em 0.6em;
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+}
+.book-title { font-size: 0.9rem; font-weight: 800; line-height: 1.4; color: var(--ink); margin-bottom: 0.15rem; }
+.book-author { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.45rem; }
+.book-desc { font-size: 0.8rem; color: #5A4E48; line-height: 1.65; }
+
+.btn-retry {
+  width: 100%;
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: 50px;
+  padding: 0.875rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.btn-retry:hover { border-color: var(--ink); color: var(--ink); }
+.btn-retry:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ── CHARACTERS (SVG) ──────────────────────────────── */
+const CHARS = {
+  B: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="48" fill="#FFE8E4"/>
+    <circle cx="50" cy="54" r="34" fill="#FFB3A7"/>
+    <ellipse cx="50" cy="52" rx="34" ry="32" fill="#FFCAC2"/>
+    <!-- tired eyes -->
+    <path d="M34 47 Q40 43 46 47 L46 50 Q40 47 34 50 Z" fill="#5A2820"/>
+    <path d="M54 47 Q60 43 66 47 L66 50 Q60 47 54 50 Z" fill="#5A2820"/>
+    <!-- eyebags -->
+    <path d="M35 52 Q40 56 45 52" fill="none" stroke="#E07060" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+    <path d="M55 52 Q60 56 65 52" fill="none" stroke="#E07060" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+    <!-- blush -->
+    <ellipse cx="36" cy="60" rx="8" ry="5.5" fill="#FF8070" opacity=".3"/>
+    <ellipse cx="64" cy="60" rx="8" ry="5.5" fill="#FF8070" opacity=".3"/>
+    <!-- sad mouth -->
+    <path d="M42 68 Q50 64 58 68" fill="none" stroke="#5A2820" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- sweat -->
+    <path d="M24 34 Q26 27 28 34 Q28 40 26 40 Q24 40 24 34 Z" fill="#A0D8F0" opacity=".8"/>
+    <!-- zzz -->
+    <text x="69" y="28" font-size="12" fill="#FF9080" font-weight="900" font-family="sans-serif">z</text>
+    <text x="76" y="20" font-size="9" fill="#FF9080" font-weight="900" font-family="sans-serif">z</text>
+    <text x="82" y="14" font-size="7" fill="#FF9080" font-weight="900" font-family="sans-serif">z</text>
+  </svg>`,
+
+  G: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="48" fill="#FFF5D6"/>
+    <ellipse cx="50" cy="54" rx="34" ry="32" fill="#FFD86E"/>
+    <!-- star eyes -->
+    <g fill="#6A4000" transform="translate(37,44)">
+      <polygon points="4,0 5,3 8,3 6,5 7,8 4,6 1,8 2,5 0,3 3,3" transform="scale(0.85)"/>
+    </g>
+    <g fill="#6A4000" transform="translate(55,44)">
+      <polygon points="4,0 5,3 8,3 6,5 7,8 4,6 1,8 2,5 0,3 3,3" transform="scale(0.85)"/>
+    </g>
+    <!-- blush -->
+    <ellipse cx="36" cy="60" rx="7" ry="5" fill="#FFA040" opacity=".35"/>
+    <ellipse cx="64" cy="60" rx="7" ry="5" fill="#FFA040" opacity=".35"/>
+    <!-- big smile -->
+    <path d="M38 64 Q50 76 62 64" fill="#6A4000" stroke="none"/>
+    <path d="M38 64 Q50 76 62 64" fill="none" stroke="#6A4000" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- teeth -->
+    <path d="M42 64 Q50 74 58 64 Q50 70 42 64 Z" fill="#FFFFFF" opacity=".7"/>
+    <!-- arrow up -->
+    <text x="68" y="26" font-size="22" fill="#FFC030" font-weight="900" font-family="sans-serif">↑</text>
+    <!-- star sparkle -->
+    <text x="16" y="26" font-size="14" fill="#FFD060" font-family="sans-serif">★</text>
+  </svg>`,
+
+  R: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="48" fill="#E0F4FF"/>
+    <ellipse cx="50" cy="54" rx="34" ry="32" fill="#7DCCE8"/>
+    <!-- happy eyes -->
+    <path d="M34 48 Q40 43 46 48" fill="none" stroke="#1A4A60" stroke-width="3" stroke-linecap="round"/>
+    <path d="M54 48 Q60 43 66 48" fill="none" stroke="#1A4A60" stroke-width="3" stroke-linecap="round"/>
+    <!-- eye shine -->
+    <circle cx="37" cy="46" r="1.5" fill="#FFFFFF" opacity=".7"/>
+    <circle cx="57" cy="46" r="1.5" fill="#FFFFFF" opacity=".7"/>
+    <!-- blush -->
+    <ellipse cx="35" cy="60" rx="8" ry="5.5" fill="#60B0D0" opacity=".4"/>
+    <ellipse cx="65" cy="60" rx="8" ry="5.5" fill="#60B0D0" opacity=".4"/>
+    <!-- warm smile -->
+    <path d="M38 63 Q50 74 62 63" fill="#1A4A60" stroke="none"/>
+    <path d="M42 63 Q50 72 58 63 Q50 69 42 63 Z" fill="#FFFFFF" opacity=".65"/>
+    <!-- hearts -->
+    <text x="70" y="26" font-size="14" fill="#FF90A0" font-family="sans-serif">♥</text>
+    <text x="14" y="30" font-size="10" fill="#FF90A0" font-family="sans-serif">♥</text>
+    <text x="68" y="40" font-size="8" fill="#FF90A0" font-family="sans-serif">♥</text>
+  </svg>`,
+
+  P: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="48" fill="#EEE8FF"/>
+    <ellipse cx="50" cy="54" rx="34" ry="32" fill="#C0A8E8"/>
+    <!-- thoughtful eyes — left squinting, right normal -->
+    <path d="M34 47 Q40 45 46 47 Q40 51 34 47 Z" fill="#3A2060"/>
+    <circle cx="60" cy="47" r="5.5" fill="#3A2060"/>
+    <circle cx="62" cy="45.5" r="1.8" fill="#FFFFFF" opacity=".7"/>
+    <!-- eyebrow raised on right -->
+    <path d="M56 40 Q61 38 65 40" fill="none" stroke="#3A2060" stroke-width="2" stroke-linecap="round"/>
+    <!-- blush -->
+    <ellipse cx="36" cy="60" rx="7" ry="5" fill="#8060C0" opacity=".25"/>
+    <ellipse cx="64" cy="60" rx="7" ry="5" fill="#8060C0" opacity=".25"/>
+    <!-- neutral/hmm mouth -->
+    <path d="M42 67 Q50 70 58 67" fill="none" stroke="#3A2060" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- thought bubble -->
+    <circle cx="74" cy="26" r="10" fill="#FFFFFF" opacity=".8"/>
+    <circle cx="68" cy="36" r="4" fill="#FFFFFF" opacity=".6"/>
+    <circle cx="63" cy="42" r="2.5" fill="#FFFFFF" opacity=".4"/>
+    <text x="70" y="30" font-size="13" fill="#7050B0" font-weight="900" font-family="sans-serif">?</text>
+  </svg>`
+};
+
+/* tiny versions for intro preview */
+const TINY_BG = { B:'#FFE8E4', G:'#FFF5D6', R:'#E0F4FF', P:'#EEE8FF' };
+
+/* ── DATA ─────────────────────────────────────────── */
+const QS = [
+  { emoji:"🌅", q:"월요일 아침 8시 55분. 지금 머릿속 첫 번째 생각은?", opts:[
+    {t:"이미 어제부터 퇴근하고 싶었다", tp:'B'},
+    {t:"오늘 할 일 이미 머릿속 스케줄표 완성", tp:'G'},
+    {t:"오늘도 팀장 피하기 최적 동선 계산 중", tp:'R'},
+    {t:"삶이란 무엇인가", tp:'P'},
+  ]},
+  { emoji:"💬", q:"회의에서 내 의견이 맛깔나게 무시당했다. 나의 반응은?", opts:[
+    {t:"에너지 아껴야지. 어차피 내가 틀린 걸지도", tp:'B'},
+    {t:"다음엔 데이터 100장 들고 다시 온다", tp:'G'},
+    {t:"퇴근하고 친구들이랑 뒷담화나 하겠다", tp:'R'},
+    {t:"이 조직의 문제가 전부 보이기 시작한다", tp:'P'},
+  ]},
+  { emoji:"🚌", q:"야근 끝, 퇴근 버스. 남은 체력 5%. 내가 하는 건?", opts:[
+    {t:"무념무상 창밖 응시. 뇌 전원 OFF", tp:'B'},
+    {t:"오늘 배운 거 정리하고 내일 할 일 계획", tp:'G'},
+    {t:"친구에게 카톡 폭탄 투하", tp:'R'},
+    {t:"인생이 왜 이럴까 심오하게 사색", tp:'P'},
+  ]},
+  { emoji:"🍻", q:"팀 회식 공지. 속마음 100% 솔직 버전은?", opts:[
+    {t:"제발 1차에서 끝내주세요 간절히 바랍니다", tp:'B'},
+    {t:"임원한테 어필할 황금 타임!", tp:'G'},
+    {t:"좌석 배치가 오늘의 핵심 변수다", tp:'R'},
+    {t:"이 돈이면 가챠 5개는 뽑을 수 있는데", tp:'P'},
+  ]},
+  { emoji:"☀️", q:"기적 같은 주말 오후. 제일 하고 싶은 건?", opts:[
+    {t:"침대와 한 몸 되기", tp:'B'},
+    {t:"뭔가 배우거나 만들거나 운동하거나", tp:'G'},
+    {t:"친구들이랑 카페 가서 회사 욕 실컷 하기", tp:'R'},
+    {t:"혼자 카페, 독서, 산책하며 인생의 의미 탐구", tp:'P'},
+  ]},
+  { emoji:"🤔", q:"이직을 고민하게 만드는 진짜 이유는?", opts:[
+    {t:"몸이 먼저 SOS를 보내고 있다", tp:'B'},
+    {t:"여기선 더 이상 성장할 수 없다는 직감", tp:'G'},
+    {t:"저 사람만 없으면 나는 행복할 것 같다", tp:'R'},
+    {t:"사실 내가 뭘 하고 싶은지 모르겠다", tp:'P'},
+  ]},
+  { emoji:"🤝", q:"팀 내 갈등 발생. 나는 보통 어떤 포지션?", opts:[
+    {t:"최대한 가시권 밖으로 잠수", tp:'B'},
+    {t:"합리적인 해결책 들고 중재", tp:'G'},
+    {t:"양쪽 얘기 다 들어주다가 내가 지침", tp:'R'},
+    {t:"이 갈등의 근본 원인은 무엇인가 분석 시작", tp:'P'},
+  ]},
+  { emoji:"✏️", q:"오늘 하루, 딱 한 단어로 설명한다면?", opts:[
+    {t:"겨우", tp:'B'},
+    {t:"성장 (힘들었어도 이렇게 생각하는 편)", tp:'G'},
+    {t:"복잡해 (사람 때문에)", tp:'R'},
+    {t:"…(말이 안 나옴)", tp:'P'},
+  ]},
+];
+
+const TYPES = {
+  B: {
+    name:"방전 직전 1% 번아웃형",
+    sub:"지금 당장 충전이 필요합니다 🔋",
+    desc:"축하합니다, 당신은 현재 핸드폰으로 치면 저전력 모드입니다. 열심히 살았다는 확실한 증거예요. 지금은 아무것도 안 해도 되는 시간이에요. 이 책들이랑 그냥 누워계세요.",
+    bg:"#FF7B6B", light:"#FFF2F0", cat:"#FF7B6B", catBg:"#FFE8E5",
+    books:[
+      {title:"스탠퍼드식 최고의 피로회복법", author:"야마다 도모오", cat:"취미/생활/건강",
+       cover:"https://image.aladin.co.kr/product/17870/34/cover200/k232534733_1.jpg",
+       desc:"수면·운동·식사 순서만 바꿔도 만성 피로가 사라진다. 억지로 버티지 말고 과학적으로 회복하는 법."},
+      {title:"불행 피하기 기술", author:"롤프 도벨리", cat:"자기계발",
+       cover:"https://image.aladin.co.kr/product/12848/56/cover200/k182532081_2.jpg",
+       desc:"행복을 쫓는 것보다 불행을 줄이는 게 더 현명하다. 우리를 괴롭히는 52가지 사고 오류 제거법."},
+      {title:"굿 라이프", author:"최인철", cat:"자기계발",
+       cover:"https://image.aladin.co.kr/product/15149/28/cover200/8950975912_1.jpg",
+       desc:"행복은 큰 사건이 아니라 일상의 작은 순간에 있다. 서울대 심리학과 교수의 10년 연구 결과."},
+      {title:"애프터 다크", author:"무라카미 하루키", cat:"문학",
+       cover:"https://image.aladin.co.kr/product/5686/93/cover200/8934971622_1.jpg",
+       desc:"도쿄 심야, 잠든 언니와 밤을 지새우는 동생의 하룻밤. 아무 생각 없이 읽다가 위로받는 책."},
+    ]
+  },
+  G: {
+    name:"에너지 넘치는 성장 중독자형",
+    sub:"쉬는 것도 전략이라는 걸 기억해요 🚀",
+    desc:"달력에 '아무것도 안 하는 날'이 없죠? 주말에도 자기계발 중인 당신. 성장 욕구는 최고지만 방향만 잘 잡으면 가장 멀리 갈 유형이에요. 근데 가끔은 멈춰도 진짜 괜찮아요.",
+    bg:"#F5A623", light:"#FFFBF0", cat:"#D4890A", catBg:"#FFF0CC",
+    books:[
+      {title:"기획의 정석", author:"박신영", cat:"자기계발",
+       cover:"https://image.aladin.co.kr/product/29688/10/cover200/8984079847_2.jpg",
+       desc:"기획서 한 장으로 임원을 설득하는 법. 아이디어를 구조화해 설득력 있게 전달하는 10단계 프레임워크."},
+      {title:"아웃풋 트레이닝", author:"가바사와 시온", cat:"자기계발",
+       cover:"https://image.aladin.co.kr/product/18116/80/cover200/k922534949_1.jpg",
+       desc:"읽고 듣는 인풋보다 말하고 쓰는 아웃풋이 진짜 실력을 만든다. 지식을 성과로 바꾸는 실전 훈련법."},
+      {title:"구글이 목표를 달성하는 방식 OKR", author:"크리스티나 워드케", cat:"경제/경영",
+       cover:"https://image.aladin.co.kr/product/17447/4/cover200/8947544272_1.jpg",
+       desc:"구글·인텔·링크드인이 쓰는 목표 설정 시스템. 팀의 방향과 개인 실행을 하나로 연결하는 OKR의 모든 것."},
+      {title:"오리지널스", author:"애덤 그랜트", cat:"경제/경영",
+       cover:"https://image.aladin.co.kr/product/25968/83/cover200/8947546720_1.jpg",
+       desc:"아이디어를 현실로 만드는 사람들의 비밀. 창의성과 주도적 변화에 관한 조직심리학자의 흥미로운 연구."},
+    ]
+  },
+  R: {
+    name:"인간관계가 곧 우주인 관계형",
+    sub:"그 사람이 왜 그랬는지 아직도 생각 중이죠? 💙",
+    desc:"회사 다니는 이유의 60%가 사람 때문이고, 힘든 이유의 80%도 사람 때문인 당신. 공감 능력은 최고지만 남의 감정까지 짊어지는 버릇이 있어요. 이 책들이 경계선 긋는 법을 알려줄 거예요.",
+    bg:"#3FAFD4", light:"#F0F9FF", cat:"#2080A8", catBg:"#D0EEFA",
+    books:[
+      {title:"너는 나에게 상처를 줄 수 없다", author:"배르벨 바르데츠키", cat:"인문/역사",
+       cover:"https://image.aladin.co.kr/product/3334/57/cover200/8901161192_3.jpg",
+       desc:"타인의 말에 더 이상 흔들리지 않는 법. 독일 심리치료사가 알려주는 자존감과 심리적 경계 세우기."},
+      {title:"나는 왜 네가 힘들까", author:"크리스텔 프티콜랭", cat:"인문/역사",
+       cover:"https://image.aladin.co.kr/product/9445/96/cover200/8960515655_1.jpg",
+       desc:"내 감정 에너지를 갉아먹는 사람들 유형 분석. 조종적인 관계에서 나를 지키는 자기 보호 전략."},
+      {title:"미움받을 용기 2", author:"기시미 이치로", cat:"인문/역사",
+       cover:"https://image.aladin.co.kr/product/30782/26/cover200/k792831266_1.jpg",
+       desc:"타인에게 인정받으려는 욕구에서 벗어나는 법. 아들러 심리학으로 찾아가는 진정한 자립."},
+      {title:"이끌지 말고 따르게 하라", author:"김경일", cat:"경제/경영",
+       cover:"https://image.aladin.co.kr/product/6401/26/cover200/8997743171_2.jpg",
+       desc:"강요 대신 스스로 움직이게 만드는 심리 원리. 인지심리학자 김경일이 밝히는 관계와 리더십의 핵심."},
+    ]
+  },
+  P: {
+    name:"'왜 사냐' 물으면 멈추는 사색가형",
+    sub:"표면보다 근본을 파고드는 당신이에요 ✨",
+    desc:"회의 중에도 '그래서 이 일의 본질이 뭔지' 고민하는 당신. 답 없는 질문을 즐기는 희귀종이에요. 그 깊이가 진짜 무기예요. 비슷한 영혼들이 쓴 책으로 공감 충전하세요.",
+    bg:"#9060D0", light:"#F8F4FF", cat:"#7040B0", catBg:"#E8DEFF",
+    books:[
+      {title:"시민의 교양", author:"채사장", cat:"인문/역사",
+       cover:"https://image.aladin.co.kr/product/7203/96/cover200/s552434493_2.jpg",
+       desc:"정치·경제·사회·역사 핵심 개념을 연결해 세상 읽는 눈을 키운다. 채사장이 쓴 교양의 기본기."},
+      {title:"열한 계단", author:"채사장", cat:"인문/역사",
+       cover:"https://image.aladin.co.kr/product/9755/9/cover200/s052639906_3.jpg",
+       desc:"삶의 11가지 질문. 성장이란 뭔지, 어떻게 살아야 하는지에 대한 철학적 탐색. 생각의 계단 오르기."},
+      {title:"탁월한 사유의 시선", author:"최진석", cat:"인문/역사",
+       cover:"https://image.aladin.co.kr/product/16233/45/cover200/8950975408_1.jpg",
+       desc:"스스로 생각하는 힘이 인생의 방향을 바꾼다. 주어진 정답 말고 스스로 질문하고 판단하는 능력."},
+      {title:"라틴어 수업", author:"한동일", cat:"인문/역사",
+       cover:"https://image.aladin.co.kr/product/32308/47/cover200/896596587x_1.jpg",
+       desc:"2,000년 전 언어로 지금 우리 삶을 돌아본다. 언어와 삶의 의미에 대한 깊고 따뜻한 인문학 에세이."},
+    ]
+  }
+};
+
+const LABELS = ['A','B','C','D'];
+
+let state = { screen:'intro', qi:0, scores:{B:0,G:0,R:0,P:0}, last:'P' };
+
+function best() {
+  let mx = -1, win = state.last;
+  for (const [k,v] of Object.entries(state.scores)) { if(v>mx){mx=v;win=k;} }
+  return win;
+}
+
+/* ── RENDER ──────────────────────────────────────── */
+function renderIntro() {
+  const tinyChars = ['B','G','R','P'].map(k => `
+    <div style="background:${TINY_BG[k]};border-radius:50%;width:64px;height:64px;overflow:hidden;flex-shrink:0">
+      ${CHARS[k]}
+    </div>`).join('');
+
+  return `
+    <div class="intro">
+      <div class="intro-hero">
+        <span class="intro-label">씨젠 도서관 · 2026</span>
+        <div class="intro-chars" aria-hidden="true">${tinyChars}</div>
+        <h1 class="intro-title">🌿 나의 직장 생활 <em>유형 테스트</em></h1>
+      </div>
+      <div class="intro-body">
+        <p class="intro-desc"><strong>8가지 질문</strong>으로 나의 직장 유형을 알아보고,<br>씨젠 도서관에서 딱 맞는 책을 추천받아요.</p>
+        <div class="intro-badge">
+          <p class="intro-badge-label">✦ 결과 후 바로 확인</p>
+          <p class="intro-badge-text">씨젠 도서관 맞춤 책 4권 추천!</p>
+        </div>
+        <button class="btn-start" id="startBtn">테스트 시작하기 →</button>
+      </div>
+    </div>`;
+}
+
+function renderQuiz() {
+  const q = QS[state.qi];
+  const dots = Array.from({length:QS.length}, (_,i) => {
+    const cls = i < state.qi ? 'done' : i === state.qi ? 'active' : '';
+    return `<div class="dot ${cls}" aria-hidden="true"></div>`;
+  }).join('');
+
+  return `
+    <div class="quiz-wrap">
+      <div class="quiz-top">
+        <div class="quiz-dots" role="progressbar" aria-valuenow="${state.qi+1}" aria-valuemax="${QS.length}">${dots}</div>
+        <span class="quiz-count">${state.qi+1} / ${QS.length}</span>
+      </div>
+      <div class="q-card" id="qCard">
+        <span class="q-emoji" aria-hidden="true">${q.emoji}</span>
+        <p class="q-num">Q${String(state.qi+1).padStart(2,'0')}</p>
+        <h2 class="q-text">${q.q}</h2>
+        <div class="answers" role="group">
+          ${q.opts.map((o,i)=>`
+            <button class="ans-btn" data-tp="${o.tp}" aria-label="${LABELS[i]}. ${o.t}">
+              <span class="ans-ltr">${LABELS[i]}</span>
+              <span>${o.t}</span>
+            </button>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderResult() {
+  const key = best();
+  const r = TYPES[key];
+  return `
+    <div class="result-wrap">
+      <div class="result-top" style="background:${r.bg};color:#fff">
+        <div class="result-char" aria-hidden="true">${CHARS[key]}</div>
+        <span class="result-tag">나의 직장 유형</span>
+        <h2 class="result-name">${r.name}</h2>
+        <p class="result-sub">${r.sub}</p>
+        <p class="result-desc">${r.desc}</p>
+      </div>
+      <div class="result-bottom">
+        <p class="books-label">📚 씨젠 도서관 추천 도서</p>
+        <div class="books-grid">
+          ${r.books.map((b,i)=>`
+            <div class="book-card" style="transition-delay:${.08+i*.08}s">
+              <img class="book-cover" src="${b.cover}" alt="${b.title} 표지" loading="lazy" onerror="this.style.background='${r.catBg}'">
+              <div class="book-info">
+                <span class="book-cat" style="background:${r.catBg};color:${r.cat}">${b.cat}</span>
+                <p class="book-title">${b.title}</p>
+                <p class="book-author">${b.author}</p>
+                <p class="book-desc">${b.desc}</p>
+              </div>
+            </div>`).join('')}
+        </div>
+        <button class="btn-retry" id="retryBtn">↺ 다시 해보기</button>
+      </div>
+    </div>`;
+}
+
+/* ── MOUNT ───────────────────────────────────────── */
+function mount() {
+  const app = document.getElementById('app');
+  if (state.screen === 'intro') {
+    app.innerHTML = renderIntro();
+    document.getElementById('startBtn').onclick = () => { state.screen='quiz'; mount(); };
+  } else if (state.screen === 'quiz') {
+    app.innerHTML = renderQuiz();
+    document.querySelectorAll('.ans-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.ans-btn').forEach(b=>b.disabled=true);
+        btn.classList.add('selected');
+        state.scores[btn.dataset.tp]++;
+        state.last = btn.dataset.tp;
+        const card = document.getElementById('qCard');
+        if(card) card.classList.add('out');
+        setTimeout(() => {
+          state.qi++;
+          if (state.qi >= QS.length) state.screen = 'result';
+          mount();
+          if (state.screen === 'quiz') {
+            const nc = document.getElementById('qCard');
+            if(nc) nc.classList.add('in');
+          }
+        }, 200);
+      };
+    });
+  } else {
+    app.innerHTML = renderResult();
+    document.getElementById('retryBtn').onclick = () => {
+      state = {screen:'intro',qi:0,scores:{B:0,G:0,R:0,P:0},last:'P'};
+      mount();
+    };
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.book-card').forEach((el,i) => {
+        setTimeout(()=>el.classList.add('show'), 120+i*80);
+      });
+    });
+  }
+}
+
+mount();
+</script>
+</body>
+</html>
